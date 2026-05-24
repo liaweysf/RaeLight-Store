@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">✨ RaeLight Store</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#products-section">Products</a>
+    <a href="index.html#contact-section">Contact</a>   
+    <a href="keranjang.html">Cart 🛒</a>
+  </div>
+</nav>
+
+<section class="cart-section">
+  <h1>Your Shopping Cart 🛒</h1>
+
+  <div class="cart-container" id="cart-items-container"></div>
+
+  <div class="total-box">
+    <h2>Total</h2>
+    <h1 id="total-price">Rp0</h1>
+    <button id="btn-checkout">Checkout</button>
+  </div>
+</section>
+
+<div id="checkout-modal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-icon">✨</div>
+    <h2>Checkout Berhasil!</h2>
+    <p>Terima kasih sudah berbelanja di <strong>RaeLight Store</strong>! Pesanan Anda sedang kami proses. Ditunggu ya!</p>
+    <button id="btn-close-modal">Selesai</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 KPOP Lightstick Store</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

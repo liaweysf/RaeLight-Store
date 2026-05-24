@@ -1,0 +1,686 @@
+/* style.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-top: 70px; /* Memberi jarak agar konten tidak tertutup navbar melayang */
+}
+
+/* ==========================================
+   NAVBAR (FIXED DI ATAS & MENU DI KANAN)
+   ========================================== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  padding: 15px 5%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav .logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ff4fa3;
+  text-decoration: none;
+}
+
+nav .nav-links {
+  display: flex;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  margin-left: 25px;
+  color: #333;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: hotpink;
+}
+
+/* ==========================================
+   HERO BANNER DENGAN ANIMASI SLIDESHOW
+   ========================================== */
+.hero {
+  position: relative;
+  height: 75vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-slides {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.1);
+  animation: slideshowAnimasi 12s infinite ease-in-out;
+}
+
+.slide:nth-child(1) { animation-delay: 0s; }
+.slide:nth-child(2) { animation-delay: 4s; }
+.slide:nth-child(3) { animation-delay: 8s; }
+
+@keyframes slideshowAnimasi {
+  0% { opacity: 0; transform: scale(1.1); }
+  8% { opacity: 1; }
+  33% { opacity: 1; transform: scale(1.0); }
+  41% { opacity: 0; transform: scale(1.0); }
+  100% { opacity: 0; }
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2; 
+  padding: 0 20px;
+}
+
+.hero h2 {
+  color: #ffffff;
+  font-size: 45px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #f1f1f1;
+  font-size: 18px;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+  margin-bottom: 25px;
+}
+
+.btn-explore {
+  display: inline-block;
+  background: #ff4fa3;
+  color: white;
+  text-decoration: none;
+  padding: 12px 35px;
+  border-radius: 30px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(255, 79, 163, 0.4);
+  transition: 0.3s;
+}
+
+.btn-explore:hover {
+  background: #d63384;
+  transform: scale(1.05);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==========================================
+   PRODUCTS SECTION
+   ========================================== */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 60px 40px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 15px 0 10px;
+}
+
+.card p {
+  color: #ff4fa3;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.btn-buy {
+  background: #ff4fa3;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+.btn-buy:hover {
+  background: #d63384;
+}
+
+/* ==========================================
+   ABOUT SECTION
+   ========================================== */
+.about {
+  background: linear-gradient(135deg, #fff0f7, #f8e8ff);
+  padding: 70px 40px;
+}
+
+.about-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.section-label {
+  display: inline-block;
+  background: white;
+  color: #ff4fa3;
+  padding: 8px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(255, 79, 163, 0.15);
+}
+
+.about-text h2 {
+  font-size: 38px;
+  color: #ff4fa3;
+  margin-bottom: 18px;
+}
+
+.about-text p {
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.feature-box {
+  background: white;
+  padding: 22px 18px;
+  border-radius: 18px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.feature-box:hover {
+  transform: translateY(-6px);
+}
+
+.feature-box h3 {
+  color: #ff4fa3;
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.feature-box p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.about-highlight {
+  background: white;
+  padding: 35px 28px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(255, 79, 163, 0.18);
+}
+
+.about-highlight h3 {
+  color: #ff4fa3;
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+.about-highlight p {
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.btn-about {
+  display: inline-block;
+  background: #ff4fa3;
+  color: white;
+  text-decoration: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-about:hover {
+  background: #d63384;
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .about-container {
+    grid-template-columns: 1fr;
+  }
+
+  .about {
+    padding: 55px 20px;
+  }
+
+  .about-text h2 {
+    font-size: 30px;
+  }
+}
+
+
+/* ==========================================
+   CONTACT SECTION
+   ========================================== */
+.contact {
+  background: white;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 35px;
+  color: #ff4fa3;
+  margin-bottom: 40px;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.contact-box {
+  background: #f8f8f8;
+  padding: 30px 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.contact-box:hover {
+  transform: translateY(-8px);
+}
+
+.contact-box h3 {
+  color: #ff4fa3;
+  margin-bottom: 15px;
+}
+
+.contact-box p {
+  color: #555;
+}
+
+footer {
+  background: #f4e8ff;
+  color: rgb(255, 89, 89);
+  text-align: center;
+  padding: 20px;
+  margin-top: auto;
+  width: 100%;
+}
+
+/* ==========================================
+   CART PAGE (HALAMAN KERANJANG)
+   ========================================= */
+.cart-section {
+  padding: 40px 8%;
+}
+
+.cart-section h1 {
+  margin-bottom: 40px;
+  font-size: 45px;
+}
+
+.cart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.cart-item {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  flex-wrap: wrap;
+}
+
+.cart-item img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.item-detail h2 {
+  margin-bottom: 10px;
+}
+
+.item-detail p {
+  color: #777;
+  margin-bottom: 8px;
+}
+
+.item-detail span {
+  color: #ff4fa3;
+  font-weight: 600;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.quantity button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #ff4fa3;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  margin-bottom: 0;
+  padding: 0;
+}
+
+.total-box {
+  margin-top: 40px;
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.total-box h2 {
+  color: #666;
+}
+
+.total-box h1 {
+  color: #ff4fa3;
+  margin: 20px 0;
+}
+
+.total-box button {
+  padding: 15px 45px;
+  border: none;
+  background: #ff4fa3;
+  color: white;
+  border-radius: 40px;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.total-box button:hover {
+  background: #e63d8f;
+}
+
+/* ==========================================
+   CUSTOM CHECKOUT MODAL STYLING
+   ========================================== */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px); /* Efek blur estetik pada background belakang */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Aktif saat modal dipanggil oleh JS */
+.modal-backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 24px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(255, 79, 163, 0.2);
+  transform: translateY(-30px);
+  transition: all 0.3s ease-in-out;
+}
+
+.modal-backdrop.show .modal-box {
+  transform: translateY(0);
+}
+
+.modal-icon {
+  font-size: 50px;
+  margin-bottom: 15px;
+  animation: popIcon 0.5s ease-in-out;
+}
+
+.modal-box h2 {
+  color: #ff4fa3;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.modal-box p {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+#btn-close-modal {
+  background: #ff4fa3;
+  color: white;
+  border: none;
+  padding: 12px 40px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 12px rgba(255, 79, 163, 0.3);
+  margin-bottom: 0; /* Override margin default button */
+}
+
+#btn-close-modal:hover {
+  background: #d63384;
+  transform: scale(1.05);
+}
+
+/* Animasi icon bergoyang kecil saat muncul */
+@keyframes popIcon {
+  0% { transform: scale(0.5); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================
+   TOAST MESSAGE SAAT PRODUK MASUK CART
+   ========================================== */
+#cart-toast {
+  position: fixed;
+  top: 90px;
+  right: 25px;
+  background: #ff4fa3;
+  color: white;
+  padding: 16px 22px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  font-size: 15px;
+  font-weight: bold;
+  z-index: 3000;
+  opacity: 0;
+  transform: translateX(120%);
+  transition: all 0.4s ease;
+  max-width: 320px;
+  line-height: 1.5;
+}
+
+#cart-toast.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ==========================================
+   FIX CART ITEM BIAR SEJAJAR RAPI
+   ========================================== */
+
+.cart-item {
+  display: grid !important;
+  grid-template-columns: 140px 1fr 180px 170px;
+  align-items: center;
+  gap: 25px;
+  background: white;
+  border-radius: 20px;
+  padding: 28px 35px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* Kolom gambar */
+.cart-item img {
+  width: 90px !important;
+  height: 90px !important;
+  object-fit: contain !important;
+  border-radius: 12px;
+  justify-self: center;
+}
+
+/* Kolom nama produk */
+.item-detail {
+  width: 100%;
+  text-align: left;
+}
+
+.item-detail h2 {
+  margin-bottom: 8px;
+  font-size: 26px;
+}
+
+.item-detail p {
+  color: #777;
+  margin-bottom: 8px;
+}
+
+.item-detail span {
+  color: #ff4fa3;
+  font-weight: bold;
+}
+
+/* Kolom tombol quantity */
+.quantity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.quantity button {
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #ff4fa3;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Kolom harga */
+.cart-item h3 {
+  text-align: right;
+  font-size: 22px;
+  min-width: 150px;
+}
+
+/* Responsive untuk HP */
+@media (max-width: 768px) {
+  .cart-item {
+    grid-template-columns: 90px 1fr;
+    gap: 15px;
+    padding: 22px;
+  }
+
+  .quantity {
+    grid-column: 1 / 2;
+    justify-content: center;
+  }
+
+  .cart-item h3 {
+    grid-column: 2 / 3;
+    text-align: left;
+  }
+
+  .item-detail h2 {
+    font-size: 20px;
+  }
+}
